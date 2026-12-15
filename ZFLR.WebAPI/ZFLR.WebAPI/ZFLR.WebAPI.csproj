@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ZFLR.BE\ZFLR.BE.csproj" />
+    <ProjectReference Include="..\ZFLR.BLL\ZFLR.BLL.csproj" />
+  </ItemGroup>
+
 </Project>
