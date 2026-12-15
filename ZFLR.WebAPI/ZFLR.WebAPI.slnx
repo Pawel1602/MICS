@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ZFLR.BE/ZFLR.BE.csproj" />
+  <Project Path="ZFLR.BLL/ZFLR.BLL.csproj" />
+  <Project Path="ZFLR.WebAPI/ZFLR.WebAPI.csproj" />
+</Solution>
