@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.Negotiate;
 using ZFLR.BLL;
+using ZFLR.WebAPI.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +9,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+#region Configure logging
+builder.Configuration.AddJsonFile($"appsettings.{builder.Configuration.GetValue<string>(AppSettingsKeys.APPSETTINGS_FILE)}.json");
+builder.Logging.ClearProviders();
+builder.Logging.AddLog4Net("log4net.config");
+
+#endregion
 
 builder.Services.AddTransient<IWorkflowService, WorkflowService>();
 
@@ -32,6 +40,8 @@ if (app.Environment.IsDevelopment())
         options.SwaggerEndpoint("/openapi/v1.json", "v1");
     });
 }
+
+
 
 app.UseHttpsRedirection();
 

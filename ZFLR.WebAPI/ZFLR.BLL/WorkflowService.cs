@@ -1,4 +1,5 @@
-﻿using ZFLR.BE.Enums;
+﻿using Microsoft.Extensions.Logging;
+using ZFLR.BE.Enums;
 using ZFLR.BE.MachineAvoRel;
 using ZFLR.BE.PartNumbers;
 using ZFLR.BE.Workflows;
@@ -7,13 +8,20 @@ namespace ZFLR.BLL
 {
     public class WorkflowService : IWorkflowService
     {
+
+        private ILogger logger;
+
+        public WorkflowService(ILoggerFactory loggerFactory)
+        {
+            logger = loggerFactory.CreateLogger<WorkflowService>();
+        }
         
         public BeWorkflowBaseType GetWorkflow(int workflowPKID)
         {
 
             StringUtilities.Net10.TextHelper.ToTitleCase("BlaBlaBla");
 
-
+            logger.LogInformation("Hello World from Workflow Service");
             return new BeStdWorkflowLvl1
             {
                 PKID = workflowPKID,
